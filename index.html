@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Worklog — Muhammad Rayhan Fadilah</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172033;--muted:#718096;--line:#e5eaf1;--accent:#2563eb;--accent2:#dbeafe;--green:#16845b;--red:#c24141;--shadow:0 12px 32px rgba(24,39,75,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#101827;color:white;padding:22px 18px 26px} .wrap{max-width:900px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:800;letter-spacing:.08em;font-size:13px}.sub{color:#b9c4d5;font-size:12px}
+h1{font-size:25px;line-height:1.2;margin:20px 0 7px}.period{color:#c7d2e2;font-size:13px}
+main{max-width:900px;margin:-1px auto 50px;padding:0 14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:-1px}
+.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.stat{padding:16px}.stat small{color:var(--muted);display:block}.stat strong{display:block;font-size:25px;margin-top:4px}
+.panel{padding:17px;margin-top:14px}.panel h2{font-size:17px;margin:0 0 13px}
+label{display:block;font-size:12px;font-weight:700;color:#536176;margin:0 0 6px}
+input,select{width:100%;border:1px solid #d7deea;border-radius:10px;padding:11px 12px;font:inherit;background:white;color:var(--ink);min-width:0}
+input:focus,select:focus{outline:2px solid #bfdbfe;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{margin-bottom:11px}
+button{border:0;border-radius:10px;padding:11px 14px;font:700 14px inherit;cursor:pointer}
+.primary{background:var(--accent);color:white}.soft{background:var(--accent2);color:#1d4ed8}.ghost{background:#f1f4f8;color:#334155}.danger{background:#fee2e2;color:#991b1b}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+.entry{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.entry:last-child{border:0}.entry b{display:block}.entry small{color:var(--muted)}.entry-right{text-align:right;white-space:nowrap}.entry-right strong{font-size:13px}
+.tag{display:inline-block;background:#eef2ff;color:#3949ab;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:700;margin-top:4px}
+.hidden{display:none!important}.muted{color:var(--muted)}.toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:#536176}
+.toggle input{width:auto}.report{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);padding:13px;border-radius:10px;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:330px;overflow:auto}
+.note{font-size:12px;color:var(--muted);margin-top:8px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.section-head h2{margin:0}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+dialog{border:0;border-radius:16px;max-width:480px;width:calc(100% - 28px);padding:20px;box-shadow:0 25px 70px #0003}dialog::backdrop{background:#0f172a99}
+.rate-row{display:grid;grid-template-columns:1fr 130px;gap:8px;margin:8px 0}
+@media(min-width:650px){header{padding:25px 22px 35px}h1{font-size:30px}.stats{grid-template-columns:repeat(3,1fr)}main{padding:0 22px}.panel{padding:20px}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.entry{align-items:flex-start}.entry-right{white-space:normal}.stat strong{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="brand">WORKLOG</div><div class="sub">CATATAN KERJA PRIBADI</div></div>
+ <h1 id="greeting">Selamat pagi, Rayhan! 👋</h1>
+ <div style="font-size:17px;font-weight:750;letter-spacing:.01em;margin-bottom:4px">Muhammad Rayhan Fadilah</div>
+ <div class="period" style="margin-bottom:7px">Personal Worklog · Ruang catatan kerja dan penghasilanmu</div>
+ <div class="period" id="periodText">Periode penggajian</div>
+</div></header>
+<main>
+ <section class="stats">
+  <div class="stat"><small>Total hari kerja</small><strong id="daysCount">12 hari</strong></div>
+  <div class="stat"><small>Total pendapatan</small><strong id="salaryValue">••••••••</strong><label class="toggle" style="margin-top:6px"><input type="checkbox" id="showSalary"> Tampilkan nominal</label></div>
+  <div class="stat"><small>Biaya tambahan</small><strong id="extraValue">••••••••</strong><small>Transport, parkir, dan lainnya</small></div>
+ </section>
+
+ <section class="panel">
+  <h2>Tambah catatan kerja</h2>
+  <form id="entryForm">
+   <div class="grid">
+    <div class="field"><label for="workDate">Tanggal bekerja</label><input id="workDate" type="date" required></div>
+    <div class="field"><label for="place">Tempat kerja</label><input id="place" list="places" placeholder="Contoh: BPR" autocomplete="off" required><datalist id="places"></datalist></div>
+   </div>
+   <div class="grid">
+    <div class="field"><label for="transport">Transport (Rp)</label><input id="transport" type="number" min="0" step="1000" placeholder="0"></div>
+    <div class="field"><label for="parking">Parkir (Rp)</label><input id="parking" type="number" min="0" step="1000" placeholder="0"></div>
+   </div>
+   <div class="grid">
+    <div class="field"><label for="other">Tambahan lain (Rp)</label><input id="other" type="number" min="0" step="1000" placeholder="0"></div>
+    <div class="field"><label for="rateOverride">Tarif harian khusus (opsional)</label><input id="rateOverride" type="number" min="0" step="1000" placeholder="Gunakan tarif lokasi"></div>
+   </div>
+   <div class="actions"><button class="primary" type="submit">＋ Simpan catatan</button><button class="ghost" type="reset">Kosongkan</button></div>
+   <div class="note">Cukup isi tanggal dan tempat kerja. Tarif serta biaya tambahan bisa diatur terpisah.</div>
+  </form>
+ </section>
+
+ <section class="panel">
+  <div class="section-head"><h2>Riwayat pekerjaan</h2><button class="soft" id="manageRates">Atur tarif</button></div>
+  <div class="grid" style="margin:13px 0">
+   <div><label for="periodSelect">Periode laporan</label><select id="periodSelect"></select></div>
+   <div><label for="filterPlace">Filter lokasi</label><select id="filterPlace"><option value="">Semua lokasi</option></select></div>
+  </div>
+  <div id="entries"></div>
+ </section>
+
+ <section class="panel">
+  <h2>Laporan untuk perusahaan</h2>
+  <p class="note">Nominal gaji dan biaya tambahan tidak disertakan dalam laporan ini.</p>
+  <div class="report" id="reportText"></div>
+  <div class="actions" style="margin-top:11px"><button class="primary" id="copyReport">Salin seluruh laporan</button><button class="ghost" id="downloadReport">Unduh .txt</button></div>
+ </section>
+ <section class="panel">
+  <h2>Ringkasan penghasilan pribadi</h2>
+  <div id="payBreakdown" class="muted">Atur tarif lokasi untuk melihat estimasi gaji.</div>
+  <div class="note">Estimasi berdasarkan tarif yang kamu masukkan. Pastikan nominal sesuai ketentuan perusahaan.</div>
+ </section>
+ <div class="note" style="text-align:center;padding:12px">Data tersimpan di browser/perangkat ini. Gunakan ekspor cadangan secara berkala.<br>Untuk membuka lagi di Android: unduh file ini, buka Files / Pengelola File → Download, lalu pilih file Worklog dan buka dengan Chrome.</div>
+</main>
+
+<dialog id="ratesDialog">
+ <div class="section-head"><h2>Pengaturan tarif lokasi</h2><button class="ghost" id="closeRates">Tutup</button></div>
+ <p class="note">Masukkan tarif dasar per hari untuk setiap tempat kerja. Kamu bisa mengubahnya kapan saja.</p>
+ <div id="rateRows"></div>
+ <div class="grid" style="margin-top:12px">
+  <div><label for="newPlace">Nama lokasi baru</label><input id="newPlace" placeholder="Contoh: DVL"></div>
+  <div><label for="newRate">Tarif dasar (Rp)</label><input id="newRate" type="number" min="0" step="1000" placeholder="150000"></div>
+ </div>
+ <button class="primary" id="addRate" style="width:100%;margin-top:10px">Tambah lokasi</button>
+ <div class="note">Perubahan tarif tidak mengubah catatan kehadiran. Tarif khusus per hari dapat diisi saat menambah catatan.</div>
+</dialog>
+<script>
+const initialEntries = [
+ ['2026-11-21','DVL',0,0,0,0,'Transport + Parkir dicatat; nominal belum diisi'],
+ ['2026-11-22','DVL',0,0,0,0,''],
+ ['2026-11-24','Langham',0,0,0,0,''],
+ ['2026-11-28','Koral Studio',0,0,0,0,''],
+ ['2026-11-30','BPR',0,0,0,0,''],
+ ['2026-12-01','BPR',0,0,0,0,''],
+ ['2026-12-02','BPR',0,0,0,0,''],
+ ['2026-12-03','ARES',0,0,0,0,''],
+ ['2026-12-05','DVL',0,0,0,0,''],
+ ['2026-12-07','BPR',0,0,0,0,''],
+ ['2026-12-08','BPR',0,0,0,0,''],
+ ['2026-12-09','BPR',0,0,0,0,'']
+].map((x,i)=>({id:i+1,date:x[0],place:x[1],transport:x[2],parking:x[3],other:x[4],override:x[5],note:x[6]}));
+const $=id=>document.getElementById(id);
+function setGreeting(){const h=new Date().getHours();const greeting=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam';$('greeting').textContent=`${greeting}, Rayhan! 👋`;}
+setGreeting();
+const load=(k,def)=>{try{let x=JSON.parse(localStorage.getItem(k));return x??def}catch{return def}};
+let entries=load('worklog_entries_v1',initialEntries);
+let rates=load('worklog_rates_v1',{"BPR":177000,"DVL":177000,"Langham":177000,"Koral Studio":177000,"ARES":200000});
+// Tarif awal Worklog; tarif yang sudah tersimpan di browser tetap dipertahankan.
+let nextId=Math.max(0,...entries.map(e=>e.id||0))+1;
+const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n||0);
+const parseDate=s=>{let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtDate=s=>new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(parseDate(s));
+const cap=s=>s.toLocaleUpperCase('id-ID');
+function periodFor(date){let d=parseDate(date);let start=new Date(d.getFullYear(),d.getMonth()-(d.getDate()<21?1:0),21);let end=new Date(start.getFullYear(),start.getMonth()+1,20);return {start,end,key:iso(start)}}
+function iso(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function currentPeriod(){return periodFor(iso(new Date()))}
+function labelPeriod(start){let end=new Date(start.getFullYear(),start.getMonth()+1,20);return `${new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(start)} – ${new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(end)}`}
+function save(){localStorage.setItem('worklog_entries_v1',JSON.stringify(entries));localStorage.setItem('worklog_rates_v1',JSON.stringify(rates))}
+function selectedStart(){return $('periodSelect').value||currentPeriod().key}
+function periodEntries(){let start=parseDate(selectedStart()),end=new Date(start.getFullYear(),start.getMonth()+1,20);return entries.filter(e=>{let d=parseDate(e.date);return d>=start&&d<=end}).sort((a,b)=>a.date.localeCompare(b.date))}
+function uniquePlaces(){return [...new Set([...entries.map(e=>e.place),...Object.keys(rates)])].filter(Boolean).sort((a,b)=>a.localeCompare(b))}
+function populatePeriods(){let keys=new Set([currentPeriod().key,...entries.map(e=>periodFor(e.date).key)]);let sel=$('periodSelect'),old=sel.value;sel.innerHTML='';[...keys].sort().reverse().forEach(k=>{let o=document.createElement('option');o.value=k;o.textContent=labelPeriod(parseDate(k));sel.append(o)});sel.value=keys.has(old)?old:currentPeriod().key}
+function render(){save();populatePeriods();let pe=periodEntries();$('periodText').textContent='Periode penggajian: '+labelPeriod(parseDate(selectedStart()));$('daysCount').textContent=pe.length+' hari';
+ let filter=$('filterPlace').value;let f=$('filterPlace');let old=filter;f.innerHTML='<option value="">Semua lokasi</option>';uniquePlaces().forEach(p=>{let o=document.createElement('option');o.value=p;o.textContent=p;f.append(o)});f.value=old;
+ let total=0,extras=0,lines={};pe.forEach(e=>{let base=Number(e.override)>0?Number(e.override):Number(rates[e.place]||0);let ex=Number(e.transport||0)+Number(e.parking||0)+Number(e.other||0);total+=base+ex;extras+=ex;lines[e.place]=(lines[e.place]||{days:0,base:0,extra:0});lines[e.place].days++;lines[e.place].base+=base;lines[e.place].extra+=ex});
+ let show=$('showSalary').checked;$('salaryValue').textContent=show?money(total):'••••••••';$('extraValue').textContent=show?money(extras):'••••••••';
+ let visible=pe.filter(e=>!filter||e.place===filter);$('entries').innerHTML=visible.length?'':'<p class="muted">Belum ada catatan pada periode/lokasi ini.</p>';
+ visible.slice().reverse().forEach(e=>{let div=document.createElement('div');div.className='entry';let left=document.createElement('div');let b=document.createElement('b');b.textContent=e.place;let sm=document.createElement('small');sm.textContent=fmtDate(e.date);left.append(b,sm);let right=document.createElement('div');right.className='entry-right';let val=document.createElement('strong');let amount=(Number(e.override)>0?Number(e.override):Number(rates[e.place]||0))+Number(e.transport||0)+Number(e.parking||0)+Number(e.other||0);val.textContent=show?money(amount):'••••••';let edit=document.createElement('button');edit.className='ghost';edit.textContent='Edit';edit.style.marginLeft='6px';edit.onclick=()=>editEntry(e.id);let del=document.createElement('button');del.className='danger';del.textContent='Hapus';del.style.marginLeft='5px';del.onclick=()=>deleteEntry(e.id);right.append(val,document.createElement('br'),edit,del);div.append(left,right);$('entries').append(div)});
+ let report=`LAPORAN KEHADIRAN KERJA\nPeriode: ${labelPeriod(parseDate(selectedStart()))}\n\n`+pe.map((e,i)=>`${i+1}. ${fmtDate(e.date)} - ${cap(e.place)}`).join('\n')+`\n\nTotal Kehadiran: ${pe.length} Hari`;
+ $('reportText').textContent=report;
+ let breakdown=Object.entries(lines).map(([p,v])=>`<div class="entry"><div><b>${p}</b><small>${v.days} hari × tarif lokasi</small></div><div class="entry-right"><strong>${show?money(v.base+v.extra):'••••••'}</strong><small>Dasar ${show?money(v.base):'••••'} · Tambahan ${show?money(v.extra):'••••'}</small></div></div>`).join('');
+ $('payBreakdown').innerHTML=breakdown||'Belum ada catatan pada periode ini.';
+ updatePlaces();
+}
+function updatePlaces(){let dl=$('places');dl.innerHTML='';uniquePlaces().forEach(p=>{let o=document.createElement('option');o.value=p;dl.append(o)})}
+function editEntry(id){let e=entries.find(x=>x.id===id);if(!e)return;let date=prompt('Ubah tanggal (YYYY-MM-DD):',e.date);if(date===null)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||isNaN(parseDate(date).getTime())){alert('Format tanggal tidak valid.');return}let place=prompt('Ubah lokasi:',e.place);if(place===null)return;let transport=prompt('Transport (Rp):',e.transport||0);if(transport===null)return;let parking=prompt('Parkir (Rp):',e.parking||0);if(parking===null)return;let other=prompt('Tambahan lain (Rp):',e.other||0);if(other===null)return;e.date=date;e.place=place.trim();e.transport=+transport||0;e.parking=+parking||0;e.other=+other||0;render()}
+function deleteEntry(id){if(confirm('Hapus catatan kerja ini?')){entries=entries.filter(e=>e.id!==id);render()}}
+$('entryForm').addEventListener('submit',ev=>{ev.preventDefault();let date=$('workDate').value,place=$('place').value.trim();if(!date||!place)return;if(entries.some(e=>e.date===date&&e.place.toLowerCase()===place.toLowerCase())){if(!confirm('Lokasi ini sudah tercatat pada tanggal tersebut. Tetap tambahkan?'))return}
+ entries.push({id:nextId++,date,place,transport:+$('transport').value||0,parking:+$('parking').value||0,other:+$('other').value||0,override:+$('rateOverride').value||0,note:''});$('entryForm').reset();$('workDate').value=iso(new Date());render();});
+$('periodSelect').addEventListener('change',render);$('filterPlace').addEventListener('change',render);$('showSalary').addEventListener('change',render);
+$('copyReport').onclick=async()=>{
+ const text=$('reportText').textContent, btn=$('copyReport');
+ let copied=false;
+ try{if(navigator.clipboard && window.isSecureContext){await navigator.clipboard.writeText(text);copied=true}}catch(err){}
+ if(!copied){
+   const helper=document.createElement('textarea');helper.value=text;helper.setAttribute('readonly','');
+   helper.style.position='fixed';helper.style.opacity='0';helper.style.left='-9999px';
+   document.body.appendChild(helper);helper.focus();helper.select();helper.setSelectionRange(0,helper.value.length);
+   try{copied=document.execCommand('copy')}catch(err){copied=false}helper.remove();
+ }
+ if(copied){btn.textContent='Berhasil disalin ✓';setTimeout(()=>btn.textContent='Salin seluruh laporan',2000)}
+ else{
+   const helper=document.createElement('textarea');helper.value=text;helper.setAttribute('readonly','');
+   helper.style.cssText='position:fixed;left:12px;bottom:12px;width:calc(100% - 24px);height:180px;z-index:9999;background:white;padding:12px;border:2px solid #2563eb';
+   document.body.appendChild(helper);helper.focus();helper.select();
+   alert('Browser membatasi salin otomatis. Teks laporan sudah dipilih. Tekan Salin pada menu yang muncul, lalu tutup kotak teks ini.');
+   helper.addEventListener('blur',()=>setTimeout(()=>helper.remove(),1200),{once:true});
+ }
+};
+$('downloadReport').onclick=()=>{let blob=new Blob([$('reportText').textContent],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='laporan-kehadiran-'+selectedStart()+'.txt';a.click();URL.revokeObjectURL(a.href)};
+$('manageRates').onclick=()=>{renderRates();$('ratesDialog').showModal()};$('closeRates').onclick=()=>$('ratesDialog').close();
+function renderRates(){let box=$('rateRows');box.innerHTML='';uniquePlaces().forEach(p=>{let row=document.createElement('div');row.className='rate-row';let name=document.createElement('div');name.style.padding='10px 0';name.textContent=p;let inp=document.createElement('input');inp.type='number';inp.min='0';inp.step='1000';inp.placeholder='Tarif dasar (Rp)';inp.value=rates[p]||'';inp.setAttribute('aria-label','Tarif '+p);inp.onchange=()=>{rates[p]=+inp.value||0;render()};row.append(name,inp);box.append(row)})}
+$('addRate').onclick=()=>{let p=$('newPlace').value.trim(),v=+$('newRate').value;if(!p){alert('Isi nama lokasi.');return}rates[p]=v||0;$('newPlace').value='';$('newRate').value='';renderRates();render()};
+$('workDate').value=iso(new Date());
+render();
+</script>
+</body></html>
